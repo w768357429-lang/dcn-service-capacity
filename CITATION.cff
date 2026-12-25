@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this package, please cite the accompanying paper and this archive."
+type: software
+title: "Service-Level Capacity under Degraded Multi-Plane Fabrics: simulation data and code"
+version: 1.0.0
+date-released: 2026-12-23
+license: MIT
+authors:
+  - family-names: Wu
+    given-names: Junyi
+    affiliation: "School of Information Engineering, Jiujiang Polytechnic University of Science and Technology, Jiujiang 332020, Jiangxi, China"
+  - family-names: Li
+    given-names: Wenhao
+    affiliation: "Faculty of Computer and Mathematical Sciences, Hong Kong Polytechnic University, Hong Kong, China"
+  - family-names: Hou
+    given-names: Chengqi
+    affiliation: "School of Cyber Science and Engineering, Sichuan University, Chengdu 610000, China"
+  - family-names: Hu
+    given-names: Bingli
+    affiliation: "School of Economics and Management, Jiujiang Polytechnic University of Science and Technology, Jiujiang 332020, Jiangxi, China"
+keywords:
+  - data center networks
+  - network simulation
+  - ns-3
+  - multi-plane fabric
+  - degraded network
+  - service-level capacity

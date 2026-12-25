@@ -1,0 +1,5 @@
+configuration,path,rctMean_s,measured_ms,theoretical_ms
+8x100Mbit/s cross-pod,cross-pod,0.0224,22.4,21.0
+8x1Gbit/s cross-pod,cross-pod,0.0023,2.3,2.1
+600Mbit/s intra-pod,intra-pod,0.0284,28.4,27.9
+6Gbit/s intra-pod with 1Mbit/s access,intra-pod,0.0029,2.9,2.8

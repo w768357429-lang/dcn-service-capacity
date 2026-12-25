@@ -1,0 +1,141 @@
+{
+  "out": "stage3_k2_npod4_rerun.jsonl",
+  "parallel": 4,
+  "tEnd": 3.0,
+  "tMeasure": 1.5,
+  "deadline": 0.5,
+  "configs": [
+    {
+      "nPod": 4,
+      "srvPerPod": 4,
+      "planes": 8,
+      "uplinkMbps": 300,
+      "localMbps": 600,
+      "accessMbps": 100,
+      "bufKB": 512,
+      "degrade": 0.8,
+      "beta": 0.6,
+      "failed": 2,
+      "tag": "k2_16_p8_o",
+      "policy": "oblivious",
+      "seed": 1,
+      "rhos": [
+        0.64,
+        0.67,
+        0.7,
+        0.73,
+        0.76
+      ]
+    },
+    {
+      "nPod": 4,
+      "srvPerPod": 4,
+      "planes": 8,
+      "uplinkMbps": 300,
+      "localMbps": 600,
+      "accessMbps": 100,
+      "bufKB": 512,
+      "degrade": 0.8,
+      "beta": 0.6,
+      "failed": 2,
+      "tag": "k2_16_p8_o",
+      "policy": "oblivious",
+      "seed": 2,
+      "rhos": [
+        0.64,
+        0.67,
+        0.7,
+        0.73,
+        0.76
+      ]
+    },
+    {
+      "nPod": 4,
+      "srvPerPod": 4,
+      "planes": 8,
+      "uplinkMbps": 300,
+      "localMbps": 600,
+      "accessMbps": 100,
+      "bufKB": 512,
+      "degrade": 0.8,
+      "beta": 0.6,
+      "failed": 2,
+      "tag": "k2_16_p8_o",
+      "policy": "oblivious",
+      "seed": 3,
+      "rhos": [
+        0.64,
+        0.67,
+        0.7,
+        0.73,
+        0.76
+      ]
+    },
+    {
+      "nPod": 4,
+      "srvPerPod": 4,
+      "planes": 8,
+      "uplinkMbps": 300,
+      "localMbps": 600,
+      "accessMbps": 100,
+      "bufKB": 512,
+      "degrade": 0.8,
+      "beta": 0.6,
+      "failed": 2,
+      "tag": "k2_16_p8_a",
+      "policy": "adaptive",
+      "seed": 1,
+      "rhos": [
+        0.77,
+        0.8,
+        0.83,
+        0.86,
+        0.89
+      ]
+    },
+    {
+      "nPod": 4,
+      "srvPerPod": 4,
+      "planes": 8,
+      "uplinkMbps": 300,
+      "localMbps": 600,
+      "accessMbps": 100,
+      "bufKB": 512,
+      "degrade": 0.8,
+      "beta": 0.6,
+      "failed": 2,
+      "tag": "k2_16_p8_a",
+      "policy": "adaptive",
+      "seed": 2,
+      "rhos": [
+        0.77,
+        0.8,
+        0.83,
+        0.86,
+        0.89
+      ]
+    },
+    {
+      "nPod": 4,
+      "srvPerPod": 4,
+      "planes": 8,
+      "uplinkMbps": 300,
+      "localMbps": 600,
+      "accessMbps": 100,
+      "bufKB": 512,
+      "degrade": 0.8,
+      "beta": 0.6,
+      "failed": 2,
+      "tag": "k2_16_p8_a",
+      "policy": "adaptive",
+      "seed": 3,
+      "rhos": [
+        0.77,
+        0.8,
+        0.83,
+        0.86,
+        0.89
+      ]
+    }
+  ]
+}

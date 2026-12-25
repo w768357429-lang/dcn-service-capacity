@@ -1,0 +1,4 @@
+{"policy":"oblivious","beta":1.0000,"lam":2.0000,"failed":0,"seed":1,"access":"100Mbps","uplink":"300Mbps","local":"600Mbps","reqs":2,"recvMB":6.0000,"ontimeFrac":1.0000,"goodputMbps":47.9349,"rctMean":0.0224,"rctP50":0.0224,"rctP99":0.0224}
+{"policy":"oblivious","beta":1.0000,"lam":2.0000,"failed":0,"seed":1,"access":"1Gbps","uplink":"10Gbps","local":"600Mbps","reqs":2,"recvMB":6.0000,"ontimeFrac":1.0000,"goodputMbps":47.9349,"rctMean":0.0023,"rctP50":0.0023,"rctP99":0.0023}
+{"policy":"oblivious","beta":0.0000,"lam":2.0000,"failed":0,"seed":1,"access":"100Mbps","uplink":"300Mbps","local":"600Mbps","reqs":2,"recvMB":6.0000,"ontimeFrac":1.0000,"goodputMbps":47.9349,"rctMean":0.0284,"rctP50":0.0284,"rctP99":0.0284}
+{"policy":"oblivious","beta":0.0000,"lam":2.0000,"failed":0,"seed":1,"access":"1Mbps","uplink":"300Mbps","local":"6Gbps","reqs":2,"recvMB":6.0000,"ontimeFrac":1.0000,"goodputMbps":47.9349,"rctMean":0.0029,"rctP50":0.0029,"rctP99":0.0029}

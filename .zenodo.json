@@ -1,0 +1,16 @@
+{
+  "title": "Service-Level Capacity under Degraded Multi-Plane Fabrics: simulation data and code",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-23",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {"name": "Wu, Junyi", "affiliation": "School of Information Engineering, Jiujiang Polytechnic University of Science and Technology, Jiujiang 332020, Jiangxi, China"},
+    {"name": "Li, Wenhao", "affiliation": "Faculty of Computer and Mathematical Sciences, Hong Kong Polytechnic University, Hong Kong, China"},
+    {"name": "Hou, Chengqi", "affiliation": "School of Cyber Science and Engineering, Sichuan University, Chengdu 610000, China"},
+    {"name": "Hu, Bingli", "affiliation": "School of Economics and Management, Jiujiang Polytechnic University of Science and Technology, Jiujiang 332020, Jiangxi, China"}
+  ],
+  "description": "Artifact for the paper 'Service-Level Capacity under Degraded Fabrics: A Dual-Resource Model and the Effective Regime Boundary in Multi-Plane AI Clusters'. Contains the ns-3 scratch source, the campaign driver, raw per-run JSONL records, per-plane chunk logs, plotting and analysis scripts, and a README that regenerates every table and figure. Reading rules: knees are taken only at deadline 0.5 s with tag ok; below-grid and above-grid cells are discarded; retention is paired seed by seed; the d = 0.6 row was re-run on a wider grid with no filled values.",
+  "keywords": ["data center networks", "network simulation", "ns-3", "multi-plane fabric", "degraded network", "service-level capacity"]
+}
