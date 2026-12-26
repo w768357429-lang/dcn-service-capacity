@@ -110,7 +110,7 @@ for r in recs:
 print('=' * 84)
 print('A. 配对：保留率 / 策略差（健康拐点允许跨批次借）')
 print('=' * 84)
-print(f"{'nPod':>4} {'beta':>5} {'degr':>5} {'n':>3} {'r_obl':>15} {'r_ada':>15} {'gap%':>13} {'p':>8}")
+print(f"{'nPod':>4} {'beta':>5} {'degr':>5} {'n_r/g':>7} {'r_obl':>15} {'r_ada':>15} {'gap%':>13} {'p':>8}")
 GROUP = {}
 for r in recs:
     GROUP.setdefault((r['scale']['nPod'], round(r['beta'], 3), round(r['scale']['degrade'], 3)), []).append(r)
@@ -123,14 +123,17 @@ for key in sorted(GROUP):
         h = knee(r['healthy']) or H.get((r['scale']['nPod'], round(r['beta'], 3), r['seed']))
         o = knee(r['degraded'].get('oblivious'))
         a = knee(r['degraded'].get('adaptive'))
+        # gap/pairing needs only the degraded knees; retention needs rho_h too.
+        if None not in (o, a):
+            gp.append((a - o) / o * 100); oo.append(o); aa.append(a)
         if None in (h, o, a): continue
-        ro.append(o / h); ra.append(a / h); gp.append((a - o) / o * 100); oo.append(o); aa.append(a)
+        ro.append(o / h); ra.append(a / h)
     if not gp:
-        print(f"{key[0]:>4} {key[1]:>5} {key[2]:>5} {0:>3}   无有效配对")
+        print(f"{key[0]:>4} {key[1]:>5} {key[2]:>5} {0:>3}/0   无有效配对")
         continue
-    SUMMARY[key] = dict(n=len(gp), ro=ms(ro), ra=ms(ra), gap=ms(gp), p=p_paired(aa, oo))
+    SUMMARY[key] = dict(n=len(ro), ng=len(gp), ro=ms(ro), ra=ms(ra), gap=ms(gp), p=p_paired(aa, oo))
     s = SUMMARY[key]
-    print(f"{key[0]:>4} {key[1]:>5} {key[2]:>5} {s['n']:>3} "
+    print(f"{key[0]:>4} {key[1]:>5} {key[2]:>5} {s['n']:>3}/{s['ng']:<3} "
           f"{s['ro'][0]:.4f}±{s['ro'][1]:.4f} {s['ra'][0]:.4f}±{s['ra'][1]:.4f} "
           f"{s['gap'][0]:>6.1f}±{s['gap'][1]:.1f} {s['p']:>8.4f}")
 

@@ -129,9 +129,12 @@ def cell(npod, beta, degrade=0.8):
         a = knee(r['degraded'].get('adaptive'))
         if h and r['seed'] not in seen_h:
             seen_h[r['seed']] = h
+        # gap needs only the two degraded knees; retention ratios need rho_h.
+        if None not in (o, a):
+            gp.append((a - o) / o * 100)
         if None in (h, o, a):
             continue
-        ro.append(o / h); ra.append(a / h); gp.append((a - o) / o * 100)
+        ro.append(o / h); ra.append(a / h)
     hh = [seen_h[k] for k in sorted(seen_h)]
     return len(ro), ms(ro), ms(ra), ms(gp), ms(hh)
 

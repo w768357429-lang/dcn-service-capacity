@@ -99,10 +99,13 @@ for r in recs:
     h = knee(r['healthy']) or H.get((s['nPod'], round(BETA, 3), r['seed']))
     o = knee((r.get('degraded') or {}).get('oblivious'))
     a = knee((r.get('degraded') or {}).get('adaptive'))
-    if None in (h, o, a):
+    # The policy gap (a - o) / o does not depend on the healthy knee; a seed
+    # whose healthy knee lies above the grid still has valid degraded knees.
+    if None in (o, a):
         continue
     GAP.setdefault(s['nPod'], {})[r['seed']] = (a - o) / o * 100
-    ROBL.setdefault(s['nPod'], {})[r['seed']] = o / h
+    if h is not None:
+        ROBL.setdefault(s['nPod'], {})[r['seed']] = o / h
 
 print('=' * 80)
 print('逐规模样本（β=0.60, d=0.8, 逐种子配对）')

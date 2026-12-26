@@ -80,14 +80,16 @@ for r in recs:
     if k is not None:
         H[(r['scale']['nPod'], round(r['beta'], 3), r['seed'])] = k
 
-rows = []      # (nPod, seed, gap, rho_h)
+rows = []      # (nPod, seed, gap, rho_h or None)
 for r in recs:
     if abs(r['beta'] - 0.6) > 1e-9: continue
     if abs(r['scale']['degrade'] - 0.8) > 1e-9: continue
     h = knee(r['healthy']) or H.get((r['scale']['nPod'], 0.6, r['seed']))
     o = knee(r['degraded'].get('oblivious'))
     a = knee(r['degraded'].get('adaptive'))
-    if None in (h, o, a): continue
+    # gap = (a - o) / o needs only the two degraded knees; keep healthy-knee
+    # metrics on the subset where rho_h is defined.
+    if None in (o, a): continue
     rows.append((r['scale']['nPod'], r['seed'], (a - o) / o * 100, h))
 
 print('逐种子样本（β=0.60, d=0.8）')
@@ -95,9 +97,11 @@ for n in (2, 4, 8):
     g = sorted([x for x in rows if x[0] == n], key=lambda z: z[1])
     gg = [v[2] for v in g]
     m, sd = ms(gg)
-    print(f'  nPod={n} ({4*n} 台) n={len(g)} gap={m:6.2f}±{sd:5.2f}  '
-          f'rho_h={ms([v[3] for v in g])[0]:.4f}±{ms([v[3] for v in g])[1]:.4f}  '
-          f'seeds={[v[1] for v in g]}')
+    gh = [v[3] for v in g if v[3] is not None]
+    mh, sh = ms(gh) if gh else (float('nan'), float('nan'))
+    print(f'  nPod={n} ({4*n} 台) n_gap={len(g)} gap={m:6.2f}±{sd:5.2f}  '
+          f'n_h={len(gh)} rho_h={mh:.4f}±{sh:.4f}  seeds_gap={[v[1] for v in g]}  '
+          f'seeds_h={[v[1] for v in g if v[3] is not None]}')
 
 print('\nA. gap 对 log2(nPod) 的斜率')
 x = [math.log2(v[0]) for v in rows]
@@ -109,12 +113,14 @@ print(f'  slope = {b1:+.2f} 点/翻倍  SE={se:.2f}  95%CI [{ci[0]:+.2f}, {ci[1]
 print(f'  → 四倍规模（2 次翻倍；8→32 台）总位移的 CI 上界 = {2*max(abs(ci[0]), abs(ci[1])):.1f} 点')
 
 print('\nB. u_C = rho_h 对 log2(nPod) 的斜率')
-y2 = [v[3] for v in rows]
-b0b, b1b, seb, cib, rsdb = ols(x, y2)
-print(f'  slope = {b1b*100:+.2f} 点/翻倍  95%CI [{cib[0]*100:+.2f}, {cib[1]*100:+.2f}] 残差 sd={rsdb*100:.2f}')
-print(f'  8 台 → 32 台：{ms([v[3] for v in rows if v[0]==2])[0]*100:.2f} → '
-      f'{ms([v[3] for v in rows if v[0]==8])[0]*100:.2f} 点，位移 '
-      f'{(ms([v[3] for v in rows if v[0]==2])[0]-ms([v[3] for v in rows if v[0]==8])[0])*100:+.2f} 点')
+rows_h = [v for v in rows if v[3] is not None]
+xh = [math.log2(v[0]) for v in rows_h]
+y2 = [v[3] for v in rows_h]
+b0b, b1b, seb, cib, rsdb = ols(xh, y2)
+print(f'  n_h={len(rows_h)}  slope = {b1b*100:+.2f} 点/翻倍  95%CI [{cib[0]*100:+.2f}, {cib[1]*100:+.2f}] 残差 sd={rsdb*100:.2f}')
+print(f'  8 台 → 32 台：{ms([v[3] for v in rows_h if v[0]==2])[0]*100:.2f} → '
+      f'{ms([v[3] for v in rows_h if v[0]==8])[0]*100:.2f} 点，位移 '
+      f'{(ms([v[3] for v in rows_h if v[0]==2])[0]-ms([v[3] for v in rows_h if v[0]==8])[0])*100:+.2f} 点')
 
 print('\nC. 相对量级（供正文措辞用）')
 print(f'  gap 池化 {mm:.1f}；±5 点 = {5/mm*100:.0f}% 的效果量；±6 点 = {6/mm*100:.0f}%')
