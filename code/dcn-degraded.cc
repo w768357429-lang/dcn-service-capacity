@@ -56,6 +56,9 @@ struct Params
     double lam = 150.0;      // 全局请求到达率 (req/s)
     u32 failedPlanes = 1;
     double degrade = 0.8;
+    // 仅用于容量估计误差敏感性：adaptive 权重使用 estimated d = degrade + estDelta，
+    // 实际链路容量仍按 degrade 设置。默认 0 表示精确已知残量比。
+    double estDelta = 0.0;
     std::string policy = "oblivious";
     double tEnd = 4.0;
     double tMeasure = 2.0;
@@ -632,25 +635,47 @@ AllocateChunks()
     std::vector<u32> n(g.planes, 0);
     if (g.policy == "adaptive")
     {
+        // 权重按（可能带估计偏差的）残量比分配；采用最大余数法补齐整数 chunk，
+        // 避免把余数固定补给 plane 0 而对故障平面造成系统性超载。
+        double estDegrade = g.degrade + g.estDelta;
+        if (estDegrade < 0.05)
+        {
+            estDegrade = 0.05;
+        }
+        if (estDegrade > 1.0)
+        {
+            estDegrade = 1.0;
+        }
         double wsum = 0.0;
         std::vector<double> w(g.planes, 1.0);
         for (u32 p = 0; p < g.planes; ++p)
         {
             if (p < g.failedPlanes)
             {
-                w[p] = g.degrade;
+                w[p] = estDegrade;
             }
             wsum += w[p];
         }
+        std::vector<double> frac(g.planes, 0.0);
         u32 used = 0;
         for (u32 p = 0; p < g.planes; ++p)
         {
-            n[p] = static_cast<u32>(g.chunks * w[p] / wsum);
+            double exact = g.chunks * w[p] / wsum;
+            n[p] = static_cast<u32>(exact);
+            frac[p] = exact - n[p];
             used += n[p];
         }
-        for (u32 p = 0; used < g.chunks; ++p, ++used)
+        std::vector<u32> order(g.planes);
+        for (u32 p = 0; p < g.planes; ++p)
         {
-            n[p % g.planes]++;
+            order[p] = p;
+        }
+        std::stable_sort(order.begin(), order.end(),
+                         [&frac](u32 a, u32 b) { return frac[a] > frac[b]; });
+        u32 rem = g.chunks - used;
+        for (u32 j = 0; j < rem; ++j)
+        {
+            n[order[j % g.planes]]++;
         }
     }
     else // oblivious：等分
@@ -766,6 +791,8 @@ main(int argc, char* argv[])
     cmd.AddValue("lam", "request arrival rate (req/s)", g.lam);
     cmd.AddValue("failed", "failed planes", g.failedPlanes);
     cmd.AddValue("degrade", "residual capacity ratio", g.degrade);
+    cmd.AddValue("estDelta", "bias added to residual ratio used by adaptive weights (sensitivity only)",
+                 g.estDelta);
     cmd.AddValue("policy", "oblivious|adaptive", g.policy);
     cmd.AddValue("tEnd", "sim end", g.tEnd);
     cmd.AddValue("tMeasure", "measure start", g.tMeasure);
@@ -870,6 +897,7 @@ main(int argc, char* argv[])
               << "\"beta\":" << g.beta << ","
               << "\"lam\":" << g.lam << ","
               << "\"failed\":" << g.failedPlanes << ","
+              << "\"estDelta\":" << g.estDelta << ","
               << "\"seed\":" << g.seed << ","
               << "\"access\":\"" << g.accessRate << "\","
               << "\"uplink\":\"" << g.uplinkRate << "\","

@@ -1,0 +1,74 @@
+{
+  "name": "est_m05_s1",
+  "scale": {
+    "nPod": 4,
+    "srvPerPod": 4,
+    "planes": 8,
+    "nSrv": 16,
+    "degrade": 0.8
+  },
+  "beta": 0.6,
+  "seed": 1,
+  "estDelta": -0.05,
+  "alloc": "largest-remainder",
+  "grid": [
+    0.6965,
+    0.7312,
+    0.766,
+    0.8007,
+    0.8354
+  ],
+  "knee": {
+    "rho": 0.834,
+    "tag": "ok"
+  },
+  "rows": [
+    {
+      "rho": 0.6965,
+      "ontime": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wallSec": 148.14
+    },
+    {
+      "rho": 0.7312,
+      "ontime": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wallSec": 143.8
+    },
+    {
+      "rho": 0.766,
+      "ontime": [
+        0.9946,
+        0.9946,
+        0.9946
+      ],
+      "wallSec": 194.28
+    },
+    {
+      "rho": 0.8007,
+      "ontime": [
+        0.9834,
+        0.9834,
+        0.9834
+      ],
+      "wallSec": 406.27
+    },
+    {
+      "rho": 0.8354,
+      "ontime": [
+        0.9486,
+        0.9486,
+        0.9486
+      ],
+      "wallSec": 149.35
+    }
+  ],
+  "wallSec": 1041.8,
+  "salvagedFromLog": true
+}

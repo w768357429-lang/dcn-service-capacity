@@ -25,13 +25,14 @@ code/holdout_calib.py         8-server calibration -> 16/32-server holdout (Sec.
 code/model_ablation.py        component ablation on held-out cells (Table 7)
 code/robustness_holdout.py    planner-regime errors and seed bootstrap (Table 8)
 code/baseline_logistic.py     4-parameter logistic control (Sec. 5.2)
-code/equiv_tost_paired.py     TOST equivalence tests across sizes (Sec. 5.2)
+code/equiv_tost_paired.py     paired TOST checks across sizes (Sec. 5.2)
 code/trend_scale.py           scale-trend regression (Sec. 5.2)
-code/plane_efficiency_n6.py   class efficiencies u_L and u_C; plane table and Figure 3
+code/plane_efficiency_n6.py   class efficiencies u_L and u_C; plane table and depth figure
 code/plane_efficiency.py      same calculation as plane_efficiency_n6.py (compatibility)
 code/knee_robust.py           knee robustness across batches
-code/tails_final.py           tail-latency numbers (Sec. 5.5)
+code/tails_final.py           tail-latency numbers (Sec. 5.6)
 code/two_plane_check.py       two-plane (k = 2) knees and retentions (Sec. 5.4)
+code/round6_sensitivity.py    allocator-rounding and d-estimate sensitivity (Sec. 5.5, Table 11)
 
 code/plot_figs.py             regenerates Figures 2-4 and 6 (vector PDF + PNG)
 code/plane_orderstat.py       regenerates knee(k) (knee_k.json) from partlogs
@@ -43,6 +44,8 @@ data/single_transfer_baselines_ms.csv  Table 3 values in milliseconds
 data/knee_k.json              knee(k) detail: k = 1..8, every subset, every seed
 data/model_ablation.json      Table 7 cell errors and constants
 data/robustness_holdout.json  Table 8 regime errors and bootstrap intervals
+data/round6_sensitivity.json  round-6 rounding/estimation summary (Table 11)
+data/round6/*.json            per-seed corrected-allocator and biased-estimate knees
 partlogs/*.txt                per-plane chunk logs (16 servers, beta = 0.60)
 ```
 
@@ -99,12 +102,13 @@ python code/holdout_calib.py         # 8-server calibration -> 16/32-server hold
 python code/model_ablation.py        # component ablation -> data/model_ablation.json
 python code/robustness_holdout.py    # planner regimes + bootstrap -> data/robustness_holdout.json
 python code/baseline_logistic.py     # logistic control
-python code/equiv_tost_paired.py     # TOST equivalence tests
+python code/equiv_tost_paired.py     # paired TOST descriptive checks
 python code/trend_scale.py           # scale-trend regression
-python code/plane_efficiency_n6.py   # plane table and u_C per size, Figure 3
+python code/plane_efficiency_n6.py   # plane table and u_C per size, depth figure data
 python code/knee_robust.py           # knee robustness
 python code/tails_final.py           # tail-latency numbers
 python code/two_plane_check.py       # two-plane (k = 2) check in Sec. 5.4
+python code/round6_sensitivity.py    # rounding/estimation sensitivity -> data/round6_sensitivity.json
 python code/plot_figs.py             # Figures 2-4 and 6 into figs/
 python code/plane_orderstat.py       # knee(k) -> data/knee_k.json (needs partlogs/)
 python code/plot_planecount.py       # Figure 5 into figs/
@@ -200,3 +204,26 @@ Reading rules used throughout (Section 4.3):
 4. the `degrade = 0.6` row was re-run over a wider grid (`[0.44, 0.95]`,
    `stage3_d06redo.jsonl`), and the superseded rows in
    `stage3_degrade_npod4.jsonl` are skipped by every script (`SUPERSEDED`).
+
+## Allocator rounding and estimation-error sensitivity (Section 5.5)
+
+The adaptive arm allocates integer chunks by the largest-remainder rule in
+`code/dcn-degraded.cc` (`--estDelta` adds a bias to the residual ratio used
+only for the adaptive weights). `data/round6/round_s{1,2,3}.json` hold the
+corrected allocator at `estDelta = 0`, and `est_m05` / `est_p05` hold the
+±0.05 biased estimates for the same three seeds; all are ns-3 result records
+with the same `knee` schema. Run:
+
+```
+python3 code/round6_sensitivity.py
+```
+
+It reads `data/stage3_npod4.jsonl` for the legacy rows and the nine
+`data/round6/*.json` files, prints the per-seed and aggregated retentions,
+gaps and paired changes, and rewrites `data/round6_sensitivity.json`.
+
+The 16-server depth sweep now uses n = 5 at `d = 0.9` (eight-point grid
+`[0.55, 0.92]`) and `d = 0.6` (fifteen-point grid `[0.44, 0.95]`), and the
+eight-server `beta = 0.60` healthy sweep includes the extended seed-3 knee at
+`rho = 1.0096`; `data/stage3_npod2.jsonl` and `data/stage3_degrade_npod4.jsonl`
+carry the combined records.
